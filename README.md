@@ -95,9 +95,40 @@ FSM диаграммын шилжилт бүрийг шалгахын тулд J
 
 ### Transition coverage-ийн тайлбар
 
-Transition coverage нь FSM-ийн тодорхойлсон шилжилт бүрийг тестээр гүйцэтгэж шалгасан эсэхийг харуулдаг.
+Энэ лабораторид FSM-ийн 13 үйл явдлын шилжилт бүрийг тусдаа JUnit тестээр шалгасан. Нийт 13 тест ажиллахад 13 нь амжилттай болж, алдаа болон уналт гараагүй. Тестүүд нь зөв болон буруу үйл явдлын үед төлөв зөв өөрчлөгдөж байгаа эсэхийг шалгасан. Гэхдээ transition coverage нь зөвхөн шилжилт бүрийг шалгадаг бөгөөд бүх боломжит үйл явдлын дараалал болон системийн бүх инвариант үргэлж биелэхийг батлахгүй. Иймээс дараагийн хэсэгт bounded model checking ашиглан олон үйл явдлын дарааллыг шалгана.
 
-Гэхдээ transition coverage дангаараа бүх боломжит үйл явдлын дараалал, бүх өгөгдлийн утга болон урт хугацааны төлөвийн зөв байдлыг баталж чадахгүй.
+### B хэсгийн тестийн үр дүн
+
+Тестийн үр дүнг `results/mvn-test-B.txt` файлд хадгалсан.
+
+- Нийт тест: 13
+- Амжилттай: 13
+- Амжилтгүй: 0
+- Алдаа: 0
+- Build status: BUILD SUCCESS
+
+Бүх 13 шилжилтийн тест амжилттай ажилласан.
+
+
+### Шилжилтийн тестийн хүснэгт
+
+| # | Эхлэх төлөв | Event | Guard / нөхцөл | Дараагийн төлөв | Test method |
+|---|---|---|---|---|---|
+| I1 | Initial | Constructor | n > 0 | IDLE | Constructor initialization |
+| I2 | Initial | Constructor | n == 0 | SOLD_OUT | Constructor initialization |
+| 1 | IDLE | insertCoin | — | READY | idleInsertCoinGoesToReady |
+| 2 | IDLE | ejectCoin | Ignored | IDLE | idleEjectCoinIsIgnored |
+| 3 | IDLE | turnCrank | Ignored | IDLE | idleTurnCrankIsIgnored |
+| 4 | IDLE | refill(n) | n > 0 | IDLE | idleRefillAddsGumballs |
+| 5 | READY | insertCoin | Ignored | READY | readyInsertCoinIsIgnored |
+| 6 | READY | ejectCoin | — | IDLE | readyEjectCoinReturnsToIdle |
+| 7 | READY | turnCrank | gumballs > 1 | IDLE | readyTurnCrankWithMoreThanOneGumballGoesToIdle |
+| 8 | READY | turnCrank | gumballs == 1 | SOLD_OUT | readyTurnCrankWithLastGumballGoesToSoldOut |
+| 9 | READY | refill(n) | n > 0 | READY | readyRefillKeepsReadyState |
+| 10 | SOLD_OUT | insertCoin | Ignored | SOLD_OUT | soldOutInsertCoinIsIgnored |
+| 11 | SOLD_OUT | ejectCoin | Ignored | SOLD_OUT | soldOutEjectCoinIsIgnored |
+| 12 | SOLD_OUT | turnCrank | Ignored | SOLD_OUT | soldOutTurnCrankIsIgnored |
+| 13 | SOLD_OUT | refill(n) | n > 0 | IDLE | soldOutRefillGoesToIdle |
 
 ## 9. C хэсэг – Bounded Model Checking
 
